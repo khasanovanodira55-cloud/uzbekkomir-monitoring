@@ -1,0 +1,98 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: uk_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-uzbekkomir}
+      POSTGRES_USER: ${POSTGRES_USER:-uzbekkomir}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-uzbekkomir_dev}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-uzbekkomir}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - uknet
+
+  redis:
+    image: redis:7-alpine
+    container_name: uk_redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - uknet
+
+  backend:
+    profiles: ["full"]
+    build:
+      context: ./backend
+    container_name: uk_backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    networks:
+      - uknet
+
+  ai-service:
+    profiles: ["full"]
+    build:
+      context: ./ai-service
+    container_name: uk_ai
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "${AI_PORT:-9000}:9000"
+    # NOTE: webcam access in Docker on macOS is unreliable.
+    # Recommend running AI service locally (outside Docker) on Mac.
+    networks:
+      - uknet
+
+  frontend:
+    profiles: ["full"]
+    build:
+      context: ./frontend
+    container_name: uk_frontend
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    networks:
+      - uknet
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  uknet:
+    driver: bridge
