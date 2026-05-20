@@ -2,6 +2,8 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000
 export const WS_URL  = process.env.NEXT_PUBLIC_WS_URL  || "ws://localhost:8000/ws";
 export const MJPEG_URL = process.env.NEXT_PUBLIC_MJPEG_URL || "http://localhost:9000";
 
+import { DEMO_MODE, demoResponse } from "./demo";
+
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {
@@ -19,6 +21,18 @@ export async function api<T = any>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
+  // ---- Demo mode: serve fixtures, never hit network ----
+  if (DEMO_MODE) {
+    const mock = demoResponse(path, options);
+    if (mock !== undefined) {
+      // Tiny artificial delay so loading states still flash
+      await new Promise((r) => setTimeout(r, 80));
+      return mock as T;
+    }
+    // Unknown endpoints in demo mode → empty array (safe default)
+    return [] as unknown as T;
+  }
+
   const token = getToken();
   const headers: Record<string, string> = {
     "Content-Type": "application/json",

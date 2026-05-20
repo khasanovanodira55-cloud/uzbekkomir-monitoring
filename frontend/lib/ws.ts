@@ -1,4 +1,5 @@
 import { WS_URL } from "./api";
+import { DEMO_MODE } from "./demo";
 import { getAccess } from "./auth";
 
 export type WSHandler = (event: string, data: any) => void;
@@ -12,6 +13,10 @@ export class WSClient {
   on(handler: WSHandler) { this.handlers.add(handler); return () => this.handlers.delete(handler); }
 
   connect() {
+    // No real WebSocket in demo mode — backend isn't reachable from
+    // a public Vercel deploy. The dashboard still renders fine using
+    // the periodic api() refreshes from demo.ts.
+    if (DEMO_MODE) return;
     if (this.ws && this.ws.readyState !== WebSocket.CLOSED) return;
     const token = getAccess();
     if (!token) return;

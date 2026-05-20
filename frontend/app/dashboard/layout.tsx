@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sidebar } from "@/components/Sidebar";
 import { Toaster } from "@/components/Toaster";
+import { DemoBanner } from "@/components/DemoBanner";
 import { me, logout } from "@/lib/auth";
 import { api, WorkShift } from "@/lib/api";
 import { wsClient } from "@/lib/ws";
@@ -42,6 +43,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <div className="flex h-screen">
       <Sidebar />
       <main className="flex-1 overflow-y-auto bg-surface-alt">
+        <DemoBanner />
         <header className="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-surface-border px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {shift ? (
