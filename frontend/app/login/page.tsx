@@ -29,9 +29,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-soft to-surface-alt p-4">
       <div className="card w-full max-w-md p-8">
         <div className="flex items-center gap-3 mb-6">
-          <div className="p-2 rounded-xl bg-brand text-white">
-            <ShieldCheck size={24} />
-          </div>
+          <img src="/logo.svg" alt="Uzbekko'mir" className="w-12 h-12 rounded-xl shadow-md" />
           <div>
             <h1 className="text-xl font-semibold">Uzbekko'mir Monitoring</h1>
             <p className="text-sm text-ink-muted">Tizimga kirish</p>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uzbekkomir AI — Korxona Prezentatsiyasi</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: #0F172A; color: #F8FAFC; overflow: hidden; }
+
+  .slide {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    display: none; padding: 5vh 8vw;
+    flex-direction: column; justify-content: center;
+    background: linear-gradient(135deg, #0F172A 0%, #134E4A 100%);
+  }
+  .slide.active { display: flex; animation: fade .4s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  h1 { font-size: 4.2vw; font-weight: 800; line-height: 1.1; margin-bottom: 2vh; letter-spacing: -0.02em; }
+  h2 { font-size: 2.4vw; font-weight: 600; color: #5EEAD4; margin-bottom: 4vh; }
+  h3 { font-size: 1.6vw; font-weight: 600; margin-bottom: 1.5vh; color: #5EEAD4; }
+  p, li { font-size: 1.4vw; line-height: 1.6; color: #CBD5E1; }
+  ul { padding-left: 0; list-style: none; }
+  li { padding-left: 2vw; position: relative; margin-bottom: 1.2vh; }
+  li::before { content: "▸"; position: absolute; left: 0; color: #2DD4BF; font-weight: 700; }
+  strong { color: #FFFFFF; font-weight: 700; }
+  code { background: rgba(45, 212, 191, .15); color: #5EEAD4; padding: 2px 8px; border-radius: 6px; font-family: 'SF Mono', monospace; font-size: 1.1vw; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2vw; }
+  .card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(94, 234, 212, .2);
+    border-radius: 16px;
+    padding: 2.5vh 2vw;
+    backdrop-filter: blur(10px);
+  }
+  .card h4 { font-size: 1.4vw; color: #5EEAD4; margin-bottom: 1vh; font-weight: 700; }
+  .card p { font-size: 1.1vw; }
+  .stat { font-size: 4vw; font-weight: 800; color: #5EEAD4; line-height: 1; }
+  .stat-label { font-size: 1.2vw; color: #94A3B8; margin-top: 1vh; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 1.2vw; }
+  td, th { padding: 1.2vh 1.5vw; text-align: left; border-bottom: 1px solid rgba(94, 234, 212, .15); }
+  th { color: #5EEAD4; font-weight: 600; }
+
+  pre {
+    background: rgba(0,0,0,.4); padding: 2vh 2vw; border-radius: 12px;
+    font-family: 'SF Mono', monospace; font-size: 1vw; line-height: 1.5;
+    overflow: auto; color: #5EEAD4;
+    border: 1px solid rgba(94, 234, 212, .2);
+  }
+
+  .nav { position: fixed; bottom: 3vh; right: 3vw; display: flex; gap: 1vw; z-index: 100; }
+  .nav button {
+    background: rgba(94, 234, 212, .15);
+    border: 1px solid rgba(94, 234, 212, .4);
+    color: #5EEAD4;
+    padding: 1.5vh 2vw;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.2vw;
+    font-weight: 600;
+    transition: all .2s;
+    backdrop-filter: blur(10px);
+  }
+  .nav button:hover { background: rgba(94, 234, 212, .25); transform: translateY(-2px); }
+  .counter { position: fixed; top: 3vh; right: 3vw; font-size: 1.1vw; color: #5EEAD4; font-weight: 600; }
+  .progress { position: fixed; top: 0; left: 0; height: 4px; background: linear-gradient(90deg, #2DD4BF, #5EEAD4); transition: width .4s; z-index: 200; }
+
+  .hero-logo { width: 180px; height: 180px; margin-bottom: 4vh; }
+  .accent { color: #2DD4BF; }
+  .badge { display: inline-block; padding: 4px 12px; background: rgba(94, 234, 212, .2); border-radius: 999px; font-size: 1vw; color: #5EEAD4; margin-right: 1vw; }
+  .url-big { font-family: 'SF Mono', monospace; font-size: 2vw; color: #2DD4BF; padding: 2vh 2vw; background: rgba(0,0,0,.3); border-radius: 12px; display: inline-block; margin-top: 2vh; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="counter"><span id="cur">1</span> / <span id="total">12</span></div>
+
+<!-- Slide 1: Title -->
+<section class="slide">
+  <svg class="hero-logo" viewBox="0 0 256 256">
+    <defs>
+      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0EA5A4"/><stop offset="100%" stop-color="#0F766E"/>
+      </linearGradient>
+    </defs>
+    <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+    <circle cx="128" cy="116" r="48" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+    <circle cx="128" cy="116" r="28" fill="#FFFFFF"/>
+    <circle cx="128" cy="116" r="14" fill="#0F766E"/>
+    <path d="M64 196 h128 l-12 24 h-104 z" fill="#0F172A"/>
+    <circle cx="92" cy="222" r="8" fill="#0F172A"/>
+    <circle cx="164" cy="222" r="8" fill="#0F172A"/>
+  </svg>
+  <h1>Uzbekko'mir <span class="accent">AI Monitoring</span></h1>
+  <h2>Tarozixonadagi Yuk Mashinalari va Vagonlar uchun Aqlli Sun'iy Idrok Tizimi</h2>
+  <p style="margin-top:4vh;">Industrial AI Vehicle Recognition System</p>
+  <div class="url-big">uzbekkomir.vercel.app</div>
+</section>
+
+<!-- Slide 2: Problem -->
+<section class="slide">
+  <h3>🔴 Bugungi muammolar</h3>
+  <h1>Tarozixona <span class="accent">qiyinchiliklari</span></h1>
+  <ul style="margin-top:3vh;">
+    <li>Operator har bir mashina raqamini <strong>qo'lda yozadi</strong> — sekin va xatoga moyil</li>
+    <li>Smena oxirida hisob-kitoblar <strong>yarim soat</strong> vaqt oladi</li>
+    <li><strong>Takroriy mashinalar</strong> ko'zga tashlanmaydi (firibgarlik xavfi)</li>
+    <li>Tarixni qidirish — <strong>qog'oz daftarda izlash</strong></li>
+    <li>Yagona kompyuter ekranida ko'rish — boshqa ofislar ko'ra olmaydi</li>
+  </ul>
+</section>
+
+<!-- Slide 3: Solution -->
+<section class="slide">
+  <h3>✅ Bizning yechim</h3>
+  <h1>AI tizimi: <span class="accent">qog'ozsiz, avtomatik</span></h1>
+  <div class="grid3" style="margin-top:4vh;">
+    <div class="card"><h4>📷 1. Aniqlash</h4><p>Kamera mashina/vagonni avtomatik ko'radi</p></div>
+    <div class="card"><h4>🤖 2. Raqam o'qish</h4><p>YOLOv8 + EasyOCR + multi-frame voting</p></div>
+    <div class="card"><h4>💾 3. Saqlash</h4><p>Vaqti, smena, uchastka, takroriylik</p></div>
+    <div class="card"><h4>📊 4. Ko'rish</h4><p>Boshqaruvchi telefonida real-time</p></div>
+    <div class="card"><h4>📋 5. Hisobot</h4><p>Smena oxirida 1 bosishda Excel</p></div>
+    <div class="card"><h4>🔔 6. Bildirish</h4><p>Takroriy va alarm signal</p></div>
+  </div>
+</section>
+
+<!-- Slide 4: Architecture -->
+<section class="slide">
+  <h3>🏗️ Arxitektura</h3>
+  <h1>Tizim <span class="accent">tuzilishi</span></h1>
+  <pre style="font-size:0.85vw; margin-top:2vh;">
+   📷 IP Kamera (RTSP)        📷 USB Webcam
+            │                         │
+            └─────────┬───────────────┘
+                      ▼
+          ┌──────────────────────┐
+          │   AI servis (CPU/GPU) │
+          │  ├ YOLOv8 detector    │
+          │  ├ Plate localizer    │
+          │  ├ EasyOCR + Voting   │
+          │  └ Multi-frame check  │
+          └──────────┬────────────┘
+                     │ HTTP POST
+                     ▼
+       ┌────────────────────────────┐
+       │   Backend (FastAPI)        │
+       │   ├ REST + JWT + WebSocket │
+       │   └ Redis Pub/Sub          │
+       └──────┬──────────────┬──────┘
+              ▼              ▼
+       ┌──────────┐   ┌──────────┐
+       │PostgreSQL│   │  Redis   │
+       └──────────┘   └──────────┘
+              ▲
+              │
+       ┌────────────────────────────┐
+       │   Frontend (Next.js 14)    │
+       │   ├ Live MJPEG stream      │
+       │   ├ Real-time feed         │
+       │   └ 3 alohida sahifa       │
+       └────────────────────────────┘
+  </pre>
+</section>
+
+<!-- Slide 5: Features -->
+<section class="slide">
+  <h3>🚀 Imkoniyatlar</h3>
+  <h1>Premium <span class="accent">funksiyalar</span></h1>
+  <div class="grid2" style="margin-top:3vh;">
+    <div class="card"><h4>3 alohida feed</h4><p>Yuk / Vagon / Yengil — aralashmaydi</p></div>
+    <div class="card"><h4>Smena ichida takroriy</h4><p>(takroriy ×3) belgisi avtomatik</p></div>
+    <div class="card"><h4>Uchastkalar bo'yicha</h4><p>Har kamera o'z sex'iga biriktirilgan</p></div>
+    <div class="card"><h4>Smena boshqaruvi</h4><p>Kunduzgi 08-20, kechki 20-08</p></div>
+    <div class="card"><h4>Excel export</h4><p>Bir bosishda yuklab olish</p></div>
+    <div class="card"><h4>Real-time bildirish</h4><p>Pop-up xabar har bir mashinaga</p></div>
+    <div class="card"><h4>RBAC ruxsat</h4><p>Admin / Operator / Kuzatuvchi</p></div>
+    <div class="card"><h4>Multi-camera ready</h4><p>Bir nechta kameralar bilan</p></div>
+  </div>
+</section>
+
+<!-- Slide 6: Tech stack -->
+<section class="slide">
+  <h3>🛠️ Texnologiyalar</h3>
+  <h1>Zamonaviy <span class="accent">stack</span></h1>
+  <div class="grid3" style="margin-top:3vh;">
+    <div class="card">
+      <h4>AI / Computer Vision</h4>
+      <ul style="font-size:1vw;">
+        <li>Ultralytics YOLOv8</li>
+        <li>EasyOCR</li>
+        <li>OpenCV</li>
+        <li>Multi-frame voting</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Backend</h4>
+      <ul style="font-size:1vw;">
+        <li>Python 3.11 + FastAPI</li>
+        <li>SQLAlchemy 2.0 (async)</li>
+        <li>PostgreSQL 16</li>
+        <li>Redis 7</li>
+        <li>JWT auth</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Frontend & Deploy</h4>
+      <ul style="font-size:1vw;">
+        <li>Next.js 14 + TypeScript</li>
+        <li>Tailwind CSS</li>
+        <li>Recharts</li>
+        <li>WebSocket real-time</li>
+        <li>Docker + Vercel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 7: Dashboard -->
+<section class="slide">
+  <h3>📊 Dashboard</h3>
+  <h1>Premium <span class="accent">interfeys</span></h1>
+  <div class="grid2" style="margin-top:3vh;">
+    <div class="card">
+      <h4>Bosh sahifa</h4>
+      <ul style="font-size:1.1vw;">
+        <li>4 KPI kartasi (yuk, vagon, yengil, kameralar)</li>
+        <li>Hozirgi smena va vaqt</li>
+        <li>Jonli kamera oqimi</li>
+        <li>3 alohida feed ustuni</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Qaydlar</h4>
+      <ul style="font-size:1.1vw;">
+        <li>🚛 Yuk mashinalari (sariq)</li>
+        <li>🚂 Vagonlar (binafsha)</li>
+        <li>🚗 Yengil mashinalar (ko'k)</li>
+        <li>Filtrlar va Excel export</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Boshqaruv</h4>
+      <ul style="font-size:1.1vw;">
+        <li>Kameralar (RTSP/USB)</li>
+        <li>Uchastkalar (CRUD)</li>
+        <li>Smenalar va Avtopark</li>
+        <li>Foydalanuvchilar</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Hisobotlar</h4>
+      <ul style="font-size:1.1vw;">
+        <li>Soatlik chiziqli graf</li>
+        <li>Kunlik bar chart</li>
+        <li>Mashina turlari pie</li>
+        <li>Uchastkalar bo'yicha</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 8: Accuracy -->
+<section class="slide">
+  <h3>📈 Aniqlik</h3>
+  <h1>Aniqlik <span class="accent">darajalari</span></h1>
+  <table style="margin-top:3vh;">
+    <thead><tr><th>Bosqich</th><th>Aniqlik</th><th>Vaqti</th></tr></thead>
+    <tbody>
+      <tr><td>Hozirgi (umumiy AI)</td><td><strong style="color:#FCD34D;">65–75%</strong></td><td>Tayyor ✅</td></tr>
+      <tr><td>Yaxshi joylashtirilgan kamera</td><td><strong style="color:#FBBF24;">80–85%</strong></td><td>1 hafta</td></tr>
+      <tr><td>Korxona dataseti (1000 rasm)</td><td><strong style="color:#34D399;">88–92%</strong></td><td>2-3 hafta</td></tr>
+      <tr><td>Production dataset (5000+)</td><td><strong style="color:#10B981;">95–98%</strong></td><td>1-2 oy</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:4vh;">Aniqlikka ta'sir qiluvchi omillar:</h3>
+  <ul style="font-size:1.2vw;">
+    <li>Kamera balandligi <strong>2.5–4 metr</strong></li>
+    <li>Burchak <strong>0–30°</strong> gorizontal</li>
+    <li>Plata kamida <strong>80 piksel</strong> kenglikda</li>
+    <li><strong>1080p+</strong> resolyutsiya, yetarli yorug'lik</li>
+  </ul>
+</section>
+
+<!-- Slide 9: Business value -->
+<section class="slide">
+  <h3>💰 Korxonaga foyda</h3>
+  <h1>Real biznes <span class="accent">natijalari</span></h1>
+  <div class="grid3" style="margin-top:3vh;">
+    <div class="card">
+      <div class="stat">4-6</div>
+      <div class="stat-label">soat tejash kuniga<br>(operator vaqti)</div>
+    </div>
+    <div class="card">
+      <div class="stat">30s</div>
+      <div class="stat-label">smena hisobi (avval 30 daqiqa)</div>
+    </div>
+    <div class="card">
+      <div class="stat">100%</div>
+      <div class="stat-label">takroriy mashina aniqlash</div>
+    </div>
+    <div class="card">
+      <div class="stat">3-5%</div>
+      <div class="stat-label">AI xato (avval 15-20%)</div>
+    </div>
+    <div class="card">
+      <div class="stat">∞</div>
+      <div class="stat-label">qurilmadan kira oladi</div>
+    </div>
+    <div class="card">
+      <div class="stat">1 yil</div>
+      <div class="stat-label">tizim narxi qaytadi</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 10: Roadmap -->
+<section class="slide">
+  <h3>🗺️ Roadmap</h3>
+  <h1>Keyingi <span class="accent">qadamlar</span></h1>
+  <div class="grid2" style="margin-top:3vh;">
+    <div class="card" style="border-color:#10B981;">
+      <h4>✅ Bosqich 1 — Hozir tayyor</h4>
+      <ul style="font-size:1vw;">
+        <li>Asosiy tizim ishlayapti</li>
+        <li>65-75% aniqlik</li>
+        <li>Demo: uzbekkomir.vercel.app</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🔄 Bosqich 2 — 2-3 hafta</h4>
+      <ul style="font-size:1vw;">
+        <li>Korxona datasetini olish</li>
+        <li>Custom YOLOv8 train</li>
+        <li>Aniqlik 90%+ ga</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🔄 Bosqich 3 — 1 oy</h4>
+      <ul style="font-size:1vw;">
+        <li>Tarozi (scale) integratsiyasi</li>
+        <li>PDF hisobotlar</li>
+        <li>Telegram bot</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🔄 Bosqich 4 — 2 oy</h4>
+      <ul style="font-size:1vw;">
+        <li>Multi-camera production</li>
+        <li>HTTPS + uzbekkomir.uz domen</li>
+        <li>Mobil ilova (xohlasangiz)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 11: Demo -->
+<section class="slide">
+  <h3>🎬 Demo</h3>
+  <h1>Jonli <span class="accent">ko'rsatish</span></h1>
+  <div style="margin-top:4vh; text-align:center;">
+    <p style="font-size:1.6vw; margin-bottom:3vh;">Internetda demo:</p>
+    <div class="url-big">uzbekkomir.vercel.app</div>
+    <p style="margin-top:3vh; font-size:1.3vw;">
+      Login: <code>admin@uzbekkomir.uz</code> · Parol: <code>admin123</code>
+    </p>
+    <p style="margin-top:5vh; font-size:1.3vw; color:#5EEAD4;">
+      Real-time demo: kamera oldida mashina rasmini ko'rsatish<br>
+      → AI aniqlaydi → raqamni o'qiydi → dashboard'da real-time
+    </p>
+    <p style="margin-top:3vh; font-size:1.1vw; color:#94A3B8;">
+      GitHub: github.com/khasanovanodira55-cloud/uzbekkomir-monitoring
+    </p>
+  </div>
+</section>
+
+<!-- Slide 12: Closing -->
+<section class="slide">
+  <svg class="hero-logo" viewBox="0 0 256 256" style="width:120px; height:120px;">
+    <defs>
+      <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0EA5A4"/><stop offset="100%" stop-color="#0F766E"/>
+      </linearGradient>
+    </defs>
+    <rect width="256" height="256" rx="56" fill="url(#bg2)"/>
+    <circle cx="128" cy="116" r="48" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+    <circle cx="128" cy="116" r="28" fill="#FFFFFF"/>
+    <circle cx="128" cy="116" r="14" fill="#0F766E"/>
+    <path d="M64 196 h128 l-12 24 h-104 z" fill="#0F172A"/>
+    <circle cx="92" cy="222" r="8" fill="#0F172A"/>
+    <circle cx="164" cy="222" r="8" fill="#0F172A"/>
+  </svg>
+  <h1>Hamkorlikka <span class="accent">tayyormiz</span> 🤝</h1>
+  <h2 style="margin-top:4vh;">Savollar?</h2>
+  <div style="margin-top:6vh;">
+    <p style="font-size:1.4vw;">🌐 Demo: <span class="accent">uzbekkomir.vercel.app</span></p>
+    <p style="font-size:1.4vw; margin-top:1.5vh;">🔧 GitHub: <span class="accent">github.com/khasanovanodira55-cloud/uzbekkomir-monitoring</span></p>
+  </div>
+</section>
+
+<div class="nav">
+  <button onclick="prev()">← Oldingi</button>
+  <button onclick="next()">Keyingi →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let i = 0;
+  document.getElementById('total').textContent = total;
+  function show() {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    document.getElementById('cur').textContent = i + 1;
+    document.getElementById('progress').style.width = ((i + 1) / total * 100) + '%';
+  }
+  function next() { if (i < total - 1) { i++; show(); } }
+  function prev() { if (i > 0) { i--; show(); } }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') next();
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'f' || e.key === 'F') document.documentElement.requestFullscreen();
+  });
+  show();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5A4"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="coal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+
+  <!-- Camera + AI eye in white -->
+  <g fill="#FFFFFF">
+    <!-- Camera body / lens ring -->
+    <circle cx="128" cy="116" r="48" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+    <circle cx="128" cy="116" r="28" fill="#FFFFFF" opacity="0.95"/>
+    <!-- Inner pupil with brand colour to suggest "AI focus" -->
+    <circle cx="128" cy="116" r="14" fill="#0F766E"/>
+    <circle cx="134" cy="110" r="5" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+
+  <!-- Coal pile / mine cart silhouette under the lens -->
+  <g fill="url(#coal)">
+    <!-- Cart body -->
+    <path d="M64 196 h128 l-12 24 h-104 z"/>
+    <!-- Wheels -->
+    <circle cx="92"  cy="222" r="8" fill="#0F172A"/>
+    <circle cx="164" cy="222" r="8" fill="#0F172A"/>
+    <!-- Coal lumps inside the cart -->
+    <circle cx="92"  cy="190" r="9"/>
+    <circle cx="118" cy="186" r="11"/>
+    <circle cx="146" cy="190" r="9"/>
+    <circle cx="170" cy="192" r="7"/>
+  </g>
+
+  <!-- Top accent: scanning line suggesting "AI vision" -->
+  <rect x="56" y="60" width="144" height="3" rx="2" fill="#FFFFFF" opacity="0.6"/>
+  <rect x="76" y="68" width="104" height="2" rx="1" fill="#FFFFFF" opacity="0.35"/>
+</svg>

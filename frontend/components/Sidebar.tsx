@@ -45,9 +45,7 @@ export function Sidebar() {
   return (
     <aside className="w-64 shrink-0 bg-gradient-to-b from-slate-900 to-slate-800 text-slate-100 flex flex-col">
       <div className="px-5 py-6 flex items-center gap-3 border-b border-slate-700/60">
-        <div className="p-2 rounded-xl bg-gradient-to-br from-brand to-brand-dark text-white shadow-lg">
-          <ShieldCheck size={20} />
-        </div>
+        <img src="/logo.svg" alt="Uzbekko'mir" className="w-10 h-10 rounded-lg shadow-lg" />
         <div>
           <div className="font-bold leading-tight tracking-tight">Uzbekko'mir</div>
           <div className="text-xs text-slate-400">AI Monitoring Hub</div>
